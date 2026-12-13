@@ -1,0 +1,29 @@
+name: Publier la version
+
+# Quand un nouvel APK est déposé dans apk/ (avec VERSION et NOTES.md),
+# crée la Release GitHub que l'app Musculeo lit pour proposer « Mettre à jour ».
+on:
+  push:
+    branches: [main]
+    paths: ["apk/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Créer la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(tr -d '[:space:]' < apk/VERSION)
+          TAG="v${VERSION}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "La release $TAG existe déjà"; exit 0
+          fi
+          gh release create "$TAG" apk/Musculeo.apk \
+            --target "$GITHUB_SHA" --title "Musculeo ${VERSION}" --notes-file apk/NOTES.md --latest
