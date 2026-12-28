@@ -12,5 +12,5 @@
 - « Analyser avec Claude » et l'export CSV contiennent le cardio.
 
 ### Modifié
-- Base de données : une table ajoutée pour les produits scannés, rien d'autre ne change.
+- Base de données : une table ajoutée pour les produits scannés.
 - Base de données : durée, distance et kcal ajoutées aux séries. Tes séances ne changent pas. Si tu avais créé un exercice du même nom dans « Autre » (par exemple « Vélo »), il passe en Cardio avec son historique.
